@@ -1,0 +1,27 @@
+Class balance:
+           count  share
+hazardous              
+0           4569  0.805
+1           1107  0.195
+
+Model A: random forest  (hazardous class, test set)
+precision=0.477  recall=0.572
+confusion matrix [[TN FP] [FN TP]]:
+[[775 139]
+ [95 127]]
+
+Model B: decision tree (MOID + H)  (hazardous class, test set)
+precision=1.000  recall=0.968
+confusion matrix [[TN FP] [FN TP]]:
+[[914 0]
+ [7 215]]
+
+Tree splits:
+|--- minimum_orbit_intersection <= 0.05
+|   |--- absolute_magnitude_h <= 22.05
+|   |   |--- class: 1
+|   |--- absolute_magnitude_h >  22.05
+|   |   |--- class: 0
+|--- minimum_orbit_intersection >  0.05
+|   |--- class: 0
+
